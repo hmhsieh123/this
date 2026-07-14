@@ -1,0 +1,1951 @@
+*{
+    -webkit-box-sizing:border-box;
+    box-sizing:border-box;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:"Noto Serif TC","Microsoft JhengHei",serif;
+    background:#303833;
+    color:#eee8dc;
+    overflow-x:hidden;
+}
+
+.header{
+    text-align:center;
+    padding:22px 15px 12px;
+}
+
+.header-small{
+    font-size:11px;
+    letter-spacing:6px;
+    color:#bcb4a6;
+}
+
+.header h1{
+    margin:9px 0;
+    font-size:34px;
+    font-weight:normal;
+    letter-spacing:12px;
+}
+
+.header-line{
+    width:65px;
+    height:1px;
+    margin:14px auto;
+    background:#b8a680;
+}
+
+.header-description{
+    font-size:13px;
+    letter-spacing:4px;
+    color:#c7c0b3;
+}
+
+.gallery-control,
+.zoom-control{
+    position:absolute;
+    left:-9999px;
+    top:-9999px;
+}
+
+.exhibition{
+    position:relative;
+    width:100%;
+    height:620px;
+    overflow:hidden;
+}
+
+.slider{
+    position:relative;
+    width:100%;
+    height:100%;
+}
+
+.slide{
+    display:none;
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    text-align:center;
+}
+
+#art1:checked ~ .exhibition .slide1,
+#art2:checked ~ .exhibition .slide2,
+#art3:checked ~ .exhibition .slide3,
+#art4:checked ~ .exhibition .slide4,
+#art5:checked ~ .exhibition .slide5{
+    display:block;
+    -webkit-animation:slideIn .28s ease-out;
+    animation:slideIn .28s ease-out;
+}
+
+@-webkit-keyframes slideIn{
+    from{opacity:.35;-webkit-transform:translateX(18px);}
+    to{opacity:1;-webkit-transform:translateX(0);}
+}
+
+@keyframes slideIn{
+    from{opacity:.35;transform:translateX(18px);}
+    to{opacity:1;transform:translateX(0);}
+}
+
+.image-button{
+    display:block;
+    width:285px;
+    margin:0 auto;
+    cursor:pointer;
+}
+
+.art-frame{
+    display:block;
+    width:100%;
+    padding:7px;
+    background:#756955;
+    box-shadow:0 24px 55px rgba(0,0,0,.45);
+}
+
+.art-inner{
+    display:block;
+    width:100%;
+    background:#171917;
+}
+
+.art-inner img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:0;
+}
+
+.arrow{
+    position:absolute;
+    top:215px;
+    width:46px;
+    height:76px;
+    line-height:68px;
+    background:#202622;
+    color:#eee8dc;
+    border:1px solid #69675e;
+    font-size:40px;
+    text-align:center;
+    cursor:pointer;
+    z-index:20;
+}
+
+.prev-button{
+    left:50%;
+    margin-left:-210px;
+}
+
+.next-button{
+    right:50%;
+    margin-right:-210px;
+}
+
+.art-information{
+    padding:12px 15px 0;
+    text-align:center;
+}
+
+.art-number{
+    font-size:11px;
+    letter-spacing:4px;
+    color:#aaa395;
+}
+
+.art-information h2{
+    margin:8px 0 6px;
+    font-size:24px;
+    font-weight:normal;
+    letter-spacing:7px;
+}
+
+.art-information p{
+    margin:0;
+    font-size:13px;
+    letter-spacing:3px;
+    color:#bdb5a7;
+}
+
+.dots{
+    height:28px;
+    text-align:center;
+}
+
+.dots label{
+    display:inline-block;
+    width:9px;
+    height:9px;
+    margin:8px 6px;
+    border-radius:9px;
+    background:#827b70;
+    cursor:pointer;
+}
+
+#art1:checked ~ .dots label:nth-child(1),
+#art2:checked ~ .dots label:nth-child(2),
+#art3:checked ~ .dots label:nth-child(3),
+#art4:checked ~ .dots label:nth-child(4),
+#art5:checked ~ .dots label:nth-child(5){
+    width:28px;
+    background:#b8a680;
+}
+
+.control-hint{
+    padding:4px 15px 28px;
+    text-align:center;
+    font-size:11px;
+    letter-spacing:3px;
+    color:#aaa295;
+}
+
+.lightbox{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    z-index:9999;
+}
+
+.lightbox-bg{
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:#0b0d0c;
+    background:rgba(10,12,11,.97);
+}
+
+.lightbox-content{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:auto;
+    height:86%;
+    -webkit-transform:translate(-50%,-50%);
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+.lightbox-content img{
+    display:block;
+    height:100%;
+    width:auto;
+    max-width:82vw;
+    border:0;
+}
+
+.lightbox-close{
+    position:absolute;
+    right:8px;
+    top:8px;
+    width:45px;
+    height:45px;
+    line-height:40px;
+    background:#303632;
+    color:#fff;
+    font-size:32px;
+    text-align:center;
+    cursor:pointer;
+    z-index:5;
+}
+
+.lightbox-title{
+    position:absolute;
+    left:0;
+    bottom:-30px;
+    width:100%;
+    color:#eee8dc;
+    font-size:14px;
+    letter-spacing:5px;
+}
+
+#zoom1:checked + .lightbox1,
+#zoom2:checked + .lightbox2,
+#zoom3:checked + .lightbox3,
+#zoom4:checked + .lightbox4,
+#zoom5:checked + .lightbox5{
+    display:block;
+}
+
+@media screen and (max-width:800px){
+    .header{
+        padding:16px 10px 10px;
+    }
+
+    .header h1{
+        font-size:28px;
+        letter-spacing:9px;
+    }
+
+    .header-small{
+        letter-spacing:5px;
+    }
+
+    .header-description{
+        font-size:12px;
+        letter-spacing:3px;
+    }
+
+    .exhibition{
+        height:510px;
+    }
+
+    .image-button{
+        width:225px;
+    }
+
+    .arrow{
+        top:168px;
+        width:36px;
+        height:60px;
+        line-height:54px;
+        font-size:30px;
+    }
+
+    .prev-button{
+        left:4px;
+        margin-left:0;
+    }
+
+    .next-button{
+        right:4px;
+        margin-right:0;
+    }
+
+    .art-information h2{
+        font-size:21px;
+        letter-spacing:5px;
+    }
+
+    .art-information p{
+        font-size:12px;
+        letter-spacing:2px;
+    }
+
+    .lightbox-content{
+        width:78%;
+        height:auto;
+    }
+
+    .lightbox-content img{
+        width:100%;
+        height:auto;
+        max-width:none;
+        max-height:82vh;
+    }
+}
+
+@media screen and (max-width:420px){
+    .exhibition{
+        height:475px;
+    }
+
+    .image-button{
+        width:205px;
+    }
+
+    .arrow{
+        top:150px;
+        width:32px;
+        height:54px;
+        line-height:49px;
+        font-size:27px;
+    }
+
+    .control-hint{
+        letter-spacing:2px;
+    }
+}
+
+@media screen and (max-height:520px) and (orientation:landscape){
+    .header-small,
+    .header-description,
+    .header-line,
+    .control-hint{
+        display:none;
+    }
+
+    .header{
+        padding:6px 10px;
+    }
+
+    .header h1{
+        margin:0;
+        font-size:24px;
+    }
+
+    .exhibition{
+        height:330px;
+    }
+
+    .image-button{
+        width:150px;
+    }
+
+    .arrow{
+        top:105px;
+    }
+
+    .art-information{
+        padding-top:5px;
+    }
+
+    .art-information p{
+        display:none;
+    }
+
+    .dots{
+        height:20px;
+    }
+
+    .dots label{
+        margin-top:4px;
+    }
+}
+
+
+/* ==================================================
+   作者介紹：純 HTML + CSS，Android 5.0.1 相容
+================================================== */
+
+.author-toggle{
+    position:absolute;
+    left:-9999px;
+    top:-9999px;
+}
+
+.author-entry{
+    position:absolute;
+    right:24px;
+    top:22px;
+    display:inline-block;
+    color:#d9cbae;
+    font-size:13px;
+    letter-spacing:3px;
+    cursor:pointer;
+    z-index:120;
+}
+
+.author-entry:hover{
+    color:#ffffff;
+}
+
+.author-profile-modal{
+    display:none;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    z-index:10000;
+}
+
+#author-profile:checked ~ .author-profile-modal{
+    display:block;
+}
+
+.author-profile-backdrop{
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:#171c19;
+    background:rgba(15,18,16,.97);
+    cursor:pointer;
+}
+
+.author-profile-panel{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:82%;
+    max-width:980px;
+    height:76%;
+    padding:42px;
+    background:#303833;
+    border:1px solid #8f8064;
+    overflow:auto;
+    -webkit-transform:translate(-50%,-50%);
+    transform:translate(-50%,-50%);
+}
+
+.author-profile-close{
+    position:absolute;
+    right:14px;
+    top:14px;
+    width:44px;
+    height:44px;
+    line-height:40px;
+    text-align:center;
+    border:1px solid #756b59;
+    background:#252b28;
+    color:#ffffff;
+    font-size:30px;
+    cursor:pointer;
+    z-index:20;
+}
+
+.author-profile-photo{
+    float:left;
+    width:36%;
+    height:88%;
+    min-height:420px;
+    padding:8px;
+    border:1px solid #a08f6e;
+}
+
+.author-photo-placeholder{
+    width:100%;
+    height:100%;
+    min-height:400px;
+    display:table;
+    text-align:center;
+    background:#3b443e;
+    color:#bdb4a5;
+    letter-spacing:4px;
+}
+
+.author-photo-placeholder:before{
+    content:"";
+    display:inline-block;
+    height:100%;
+    vertical-align:middle;
+}
+
+.author-profile-text{
+    float:right;
+    width:56%;
+    color:#c8c0b3;
+}
+
+.author-profile-panel:after{
+    content:"";
+    display:block;
+    clear:both;
+}
+
+.author-profile-small{
+    color:#b8a680;
+    font-size:11px;
+    letter-spacing:7px;
+}
+
+.author-profile-text h2{
+    margin:14px 0 0;
+    color:#f0eadf;
+    font-size:32px;
+    font-weight:normal;
+    letter-spacing:7px;
+}
+
+.author-profile-line{
+    width:64px;
+    height:1px;
+    margin:20px 0 30px;
+    background:#b8a680;
+}
+
+.author-profile-text h3{
+    margin:22px 0 7px;
+    color:#ded6c8;
+    font-size:16px;
+    font-weight:normal;
+    letter-spacing:4px;
+}
+
+.author-profile-text p{
+    margin:0;
+    color:#beb5a7;
+    font-size:14px;
+    line-height:2;
+    letter-spacing:2px;
+}
+
+
+/* ==================================================
+   首頁中央作品放大
+   不使用 aspect-ratio、grid、flex 新特性
+================================================== */
+
+.gallery{
+    height:680px !important;
+}
+
+.slide .image-click{
+    width:326px !important;
+    height:580px !important;
+}
+
+.arrow{
+    top:250px !important;
+}
+
+.prev{
+    left:calc(50% - 225px) !important;
+}
+
+.next{
+    right:calc(50% - 225px) !important;
+}
+
+
+/* ==================================================
+   Android 5 / 手機
+================================================== */
+
+@media(max-width:700px){
+
+    header{
+        padding-top:62px !important;
+    }
+
+    .author-entry{
+        position:absolute;
+        left:50%;
+        right:auto;
+        top:16px;
+        width:150px;
+        margin-left:-75px;
+        text-align:center;
+        font-size:12px;
+    }
+
+    .gallery{
+        height:570px !important;
+    }
+
+    .slide .image-click{
+        width:270px !important;
+        height:480px !important;
+    }
+
+    .arrow{
+        top:210px !important;
+        width:34px !important;
+        height:58px !important;
+        line-height:53px !important;
+        font-size:28px !important;
+    }
+
+    .prev{
+        left:4px !important;
+    }
+
+    .next{
+        right:4px !important;
+    }
+
+    .author-profile-panel{
+        left:6%;
+        top:4%;
+        width:88%;
+        height:92%;
+        padding:58px 22px 28px;
+        -webkit-transform:none;
+        transform:none;
+    }
+
+    .author-profile-photo,
+    .author-profile-text{
+        float:none;
+        width:100%;
+    }
+
+    .author-profile-photo{
+        width:190px;
+        height:250px;
+        min-height:0;
+        margin:0 auto 30px;
+    }
+
+    .author-photo-placeholder{
+        min-height:230px;
+    }
+
+    .author-profile-text h2{
+        font-size:25px;
+    }
+}
+
+@media(max-width:420px){
+
+    .gallery{
+        height:535px !important;
+    }
+
+    .slide .image-click{
+        width:244px !important;
+        height:434px !important;
+    }
+
+    .arrow{
+        top:190px !important;
+    }
+}
+
+@media(max-height:520px) and (orientation:landscape){
+
+    header{
+        padding-top:42px !important;
+        padding-bottom:4px !important;
+    }
+
+    header p{
+        display:none;
+    }
+
+    .gallery{
+        height:350px !important;
+    }
+
+    .slide .image-click{
+        width:180px !important;
+        height:320px !important;
+    }
+
+    .arrow{
+        top:132px !important;
+    }
+
+    .author-profile-panel{
+        top:3%;
+        height:94%;
+    }
+}
+
+
+/* ==================================================
+   全螢幕橫向高度不足修正
+   避免中央作品底部被裁切
+================================================== */
+
+/* 高度 900px 以下 */
+@media screen and (max-height:900px) and (min-width:701px){
+
+    header{
+        padding-top:16px !important;
+        padding-bottom:4px !important;
+    }
+
+    header h1{
+        margin-top:6px !important;
+        margin-bottom:6px !important;
+    }
+
+    header p{
+        margin-top:8px !important;
+        margin-bottom:4px !important;
+    }
+
+    .gallery{
+        height:620px !important;
+    }
+
+    .slide .image-click{
+        width:309px !important;
+        height:550px !important;
+    }
+
+    .arrow{
+        top:240px !important;
+    }
+
+    .prev{
+        left:calc(50% - 220px) !important;
+    }
+
+    .next{
+        right:calc(50% - 220px) !important;
+    }
+
+    .slide h2{
+        margin-top:12px !important;
+    }
+
+    .slide p{
+        margin-top:4px !important;
+    }
+
+    .dots{
+        padding-top:6px !important;
+    }
+}
+
+
+/* 高度 760px 以下 */
+@media screen and (max-height:760px) and (min-width:701px){
+
+    header small{
+        font-size:10px !important;
+    }
+
+    header h1{
+        font-size:30px !important;
+    }
+
+    .header-line,
+    header i{
+        margin-top:5px !important;
+        margin-bottom:5px !important;
+    }
+
+    header p{
+        font-size:12px !important;
+    }
+
+    .gallery{
+        height:520px !important;
+    }
+
+    .slide .image-click{
+        width:264px !important;
+        height:470px !important;
+    }
+
+    .arrow{
+        top:200px !important;
+        width:40px !important;
+        height:64px !important;
+        line-height:58px !important;
+        font-size:34px !important;
+    }
+
+    .prev{
+        left:calc(50% - 195px) !important;
+    }
+
+    .next{
+        right:calc(50% - 195px) !important;
+    }
+
+    .slide h2{
+        margin-top:8px !important;
+        font-size:20px !important;
+    }
+
+    .slide p{
+        font-size:12px !important;
+    }
+}
+
+
+/* 高度 650px 以下 */
+@media screen and (max-height:650px) and (min-width:701px){
+
+    header{
+        padding-top:8px !important;
+    }
+
+    header p{
+        display:none !important;
+    }
+
+    .gallery{
+        height:445px !important;
+    }
+
+    .slide .image-click{
+        width:225px !important;
+        height:400px !important;
+    }
+
+    .arrow{
+        top:170px !important;
+    }
+
+    .slide h2,
+    .slide p{
+        display:none !important;
+    }
+
+    .dots{
+        padding-top:3px !important;
+    }
+}
+
+
+/* ==================================================
+   放大圖左右切換按鍵
+   純 HTML + CSS / Android 5.0.1 相容
+================================================== */
+
+.lightbox-nav{
+    position:absolute;
+    top:50%;
+    width:48px;
+    height:76px;
+    margin-top:-38px;
+    line-height:68px;
+    text-align:center;
+    background:#242a27;
+    background:rgba(25,30,27,.82);
+    border:1px solid #8d816c;
+    color:#f1eadf;
+    font-size:40px;
+    cursor:pointer;
+    z-index:30;
+}
+
+.lightbox-nav-prev{
+    left:-62px;
+}
+
+.lightbox-nav-next{
+    right:-62px;
+}
+
+@media(max-width:700px){
+    .lightbox-nav{
+        width:38px;
+        height:62px;
+        margin-top:-31px;
+        line-height:56px;
+        font-size:32px;
+    }
+
+    .lightbox-nav-prev{
+        left:-46px;
+    }
+
+    .lightbox-nav-next{
+        right:-46px;
+    }
+}
+
+@media(max-width:420px){
+    .lightbox-content{
+        width:72% !important;
+    }
+
+    .lightbox-nav-prev{
+        left:-42px;
+    }
+
+    .lightbox-nav-next{
+        right:-42px;
+    }
+}
+
+
+/* ==================================================
+   放大圖切換效果與關閉按鈕修正
+   純 HTML + CSS / Android 5.0.1 相容
+================================================== */
+
+/*
+舊版原本使用 display:none，切換時無法產生動畫。
+改成所有 Lightbox 常駐但隱藏，radio 被選取時淡入並輕微位移。
+*/
+.lightbox{
+    display:block !important;
+    position:fixed !important;
+    left:0 !important;
+    top:0 !important;
+    width:100% !important;
+    height:100% !important;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:9999;
+    -webkit-transition:opacity .28s ease, visibility .28s ease;
+    transition:opacity .28s ease, visibility .28s ease;
+}
+
+.lightbox-content{
+    opacity:0;
+    -webkit-transform:translate(-50%,-50%) translateX(18px);
+    transform:translate(-50%,-50%) translateX(18px);
+    -webkit-transition:opacity .32s ease, -webkit-transform .32s ease;
+    transition:opacity .32s ease, transform .32s ease;
+}
+
+/* 五張放大圖的顯示狀態 */
+#zoom1:checked + .lightbox1,
+#zoom2:checked + .lightbox2,
+#zoom3:checked + .lightbox3,
+#zoom4:checked + .lightbox4,
+#zoom5:checked + .lightbox5{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+
+#zoom1:checked + .lightbox1 .lightbox-content,
+#zoom2:checked + .lightbox2 .lightbox-content,
+#zoom3:checked + .lightbox3 .lightbox-content,
+#zoom4:checked + .lightbox4 .lightbox-content,
+#zoom5:checked + .lightbox5 .lightbox-content{
+    opacity:1;
+    -webkit-transform:translate(-50%,-50%) translateX(0);
+    transform:translate(-50%,-50%) translateX(0);
+}
+
+/* 背景必須可以接收點擊以關閉 */
+.lightbox-bg{
+    display:block !important;
+    position:absolute !important;
+    left:0 !important;
+    top:0 !important;
+    width:100% !important;
+    height:100% !important;
+    z-index:1 !important;
+    cursor:pointer;
+}
+
+/* 圖片內容位於背景上方 */
+.lightbox-content{
+    z-index:5 !important;
+    pointer-events:auto;
+}
+
+/* 關閉按鈕固定在放大視窗右上方，確保可點擊 */
+.lightbox-close-button{
+    display:block !important;
+    position:fixed !important;
+    right:18px !important;
+    top:18px !important;
+    left:auto !important;
+    width:48px !important;
+    height:48px !important;
+    line-height:43px !important;
+    margin:0 !important;
+    padding:0 !important;
+    text-align:center !important;
+    border:1px solid #8d816c !important;
+    background:#242a27 !important;
+    color:#ffffff !important;
+    font-size:34px !important;
+    cursor:pointer !important;
+    z-index:10050 !important;
+    pointer-events:auto !important;
+}
+
+/* 左右切換按鈕位於圖片與背景之上 */
+.lightbox-nav{
+    z-index:10040 !important;
+    pointer-events:auto !important;
+}
+
+/* Android 5 舊版瀏覽器避免點擊標籤時出現選取 */
+.lightbox-nav,
+.lightbox-close-button,
+.lightbox-bg{
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-tap-highlight-color:rgba(0,0,0,0);
+}
+
+@media(max-width:700px){
+
+    .lightbox-content{
+        -webkit-transform:translate(-50%,-50%) translateX(12px);
+        transform:translate(-50%,-50%) translateX(12px);
+    }
+
+    #zoom1:checked + .lightbox1 .lightbox-content,
+    #zoom2:checked + .lightbox2 .lightbox-content,
+    #zoom3:checked + .lightbox3 .lightbox-content,
+    #zoom4:checked + .lightbox4 .lightbox-content,
+    #zoom5:checked + .lightbox5 .lightbox-content{
+        -webkit-transform:translate(-50%,-50%) translateX(0);
+        transform:translate(-50%,-50%) translateX(0);
+    }
+
+    .lightbox-close-button{
+        right:8px !important;
+        top:8px !important;
+        width:44px !important;
+        height:44px !important;
+        line-height:39px !important;
+        font-size:31px !important;
+    }
+}
+
+
+/* ==================================================
+   放大圖 × 關閉功能最終修正
+   使用 radio + zoom-none，適用純 HTML/CSS
+================================================== */
+
+/* 所有放大圖預設隱藏 */
+.lightbox{
+    display:none !important;
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+}
+
+/* 用一般兄弟選擇器顯示對應放大圖 */
+#zoom1:checked ~ .lightbox1,
+#zoom2:checked ~ .lightbox2,
+#zoom3:checked ~ .lightbox3,
+#zoom4:checked ~ .lightbox4,
+#zoom5:checked ~ .lightbox5{
+    display:block !important;
+}
+
+/* 關閉狀態 */
+#zoom-none:checked ~ .lightbox1,
+#zoom-none:checked ~ .lightbox2,
+#zoom-none:checked ~ .lightbox3,
+#zoom-none:checked ~ .lightbox4,
+#zoom-none:checked ~ .lightbox5{
+    display:none !important;
+}
+
+/* 關閉按鈕固定在最上層 */
+.lightbox-close-button{
+    display:block !important;
+    position:fixed !important;
+    top:12px !important;
+    right:12px !important;
+    width:50px !important;
+    height:50px !important;
+    line-height:45px !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:#242a27 !important;
+    border:1px solid #b8a680 !important;
+    color:#ffffff !important;
+    font-size:34px !important;
+    text-align:center !important;
+    cursor:pointer !important;
+    z-index:2147483647 !important;
+    pointer-events:auto !important;
+    -webkit-tap-highlight-color:rgba(0,0,0,0);
+}
+
+/* 背景也能關閉 */
+.lightbox-bg{
+    z-index:1 !important;
+    pointer-events:auto !important;
+}
+
+/* 圖片與按鈕在背景之上 */
+.lightbox-content{
+    z-index:10 !important;
+}
+
+.lightbox-nav{
+    z-index:20 !important;
+}
+
+/* Android 5 確保 label 可點擊 */
+.lightbox-close-button,
+.lightbox-bg,
+.lightbox-nav{
+    display:block;
+    -webkit-user-select:none;
+    user-select:none;
+}
+
+
+/* ==================================================
+   放大圖 X 關閉按鈕最終修正
+================================================== */
+
+.lightbox-close-final{
+    display:block !important;
+    position:fixed !important;
+    top:12px !important;
+    right:12px !important;
+    left:auto !important;
+    bottom:auto !important;
+    width:52px !important;
+    height:52px !important;
+    margin:0 !important;
+    padding:0 !important;
+    line-height:47px !important;
+    text-align:center !important;
+    background:#242a27 !important;
+    border:1px solid #b8a680 !important;
+    color:#ffffff !important;
+    font-size:36px !important;
+    font-family:Arial,sans-serif !important;
+    font-weight:normal !important;
+    cursor:pointer !important;
+    z-index:2147483647 !important;
+    pointer-events:auto !important;
+    -webkit-user-select:none !important;
+    user-select:none !important;
+    -webkit-tap-highlight-color:rgba(0,0,0,0) !important;
+}
+
+/* 避免舊版 Android 將圖片或內容蓋住關閉按鈕 */
+.lightbox-content{
+    z-index:10 !important;
+}
+
+.lightbox-bg{
+    z-index:1 !important;
+}
+
+.lightbox-nav{
+    z-index:20 !important;
+}
+
+@media(max-width:700px){
+    .lightbox-close-final{
+        top:8px !important;
+        right:8px !important;
+        width:46px !important;
+        height:46px !important;
+        line-height:41px !important;
+        font-size:32px !important;
+    }
+}
+
+/* X 改到放大圖片右上方 */
+.lightbox-close-final{
+    position:absolute !important;
+    top:-14px !important;
+    right:-14px !important;
+    left:auto !important;
+}
+.lightbox-content{
+    position:absolute !important;
+}
+@media(max-width:700px){
+    .lightbox-close-final{
+        top:-10px !important;
+        right:-10px !important;
+    }
+}
+
+
+/* ==================================================
+   X 貼齊放大圖片右上角
+   關閉按鈕已移入 lightbox-content 內
+================================================== */
+
+.lightbox-content{
+    position:absolute !important;
+}
+
+.lightbox-close-final{
+    position:absolute !important;
+    top:0 !important;
+    right:0 !important;
+    left:auto !important;
+    bottom:auto !important;
+    width:46px !important;
+    height:46px !important;
+    line-height:41px !important;
+    margin:0 !important;
+    padding:0 !important;
+    -webkit-transform:translate(38%,-38%) !important;
+    transform:translate(38%,-38%) !important;
+    z-index:1000 !important;
+}
+
+@media(max-width:700px){
+    .lightbox-close-final{
+        width:42px !important;
+        height:42px !important;
+        line-height:37px !important;
+        font-size:30px !important;
+        -webkit-transform:translate(30%,-30%) !important;
+        transform:translate(30%,-30%) !important;
+    }
+}
+
+
+/* ==================================================
+   放大圖切換效果改成與首頁小圖一致
+   輕微左右位移 + 淡入
+================================================== */
+
+.lightbox-content{
+    opacity:0 !important;
+    -webkit-transform:translate(-50%,-50%) translateX(20px) !important;
+    transform:translate(-50%,-50%) translateX(20px) !important;
+    -webkit-animation:none !important;
+    animation:none !important;
+}
+
+/* 顯示中的放大圖套用與首頁相同的 move 動畫 */
+#zoom1:checked ~ .lightbox1 .lightbox-content,
+#zoom2:checked ~ .lightbox2 .lightbox-content,
+#zoom3:checked ~ .lightbox3 .lightbox-content,
+#zoom4:checked ~ .lightbox4 .lightbox-content,
+#zoom5:checked ~ .lightbox5 .lightbox-content{
+    opacity:1 !important;
+    -webkit-animation:lightboxMove .35s ease !important;
+    animation:lightboxMove .35s ease !important;
+    -webkit-transform:translate(-50%,-50%) translateX(0) !important;
+    transform:translate(-50%,-50%) translateX(0) !important;
+}
+
+@-webkit-keyframes lightboxMove{
+    from{
+        opacity:.3;
+        -webkit-transform:translate(-50%,-50%) translateX(20px);
+    }
+    to{
+        opacity:1;
+        -webkit-transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+@keyframes lightboxMove{
+    from{
+        opacity:.3;
+        transform:translate(-50%,-50%) translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+
+/* ==================================================
+   X 再貼近圖片右上角
+================================================== */
+
+.lightbox-close-final{
+    top:2px !important;
+    right:2px !important;
+    width:42px !important;
+    height:42px !important;
+    line-height:37px !important;
+    font-size:30px !important;
+    -webkit-transform:translate(18%,-18%) !important;
+    transform:translate(18%,-18%) !important;
+}
+
+@media(max-width:700px){
+    .lightbox-close-final{
+        top:2px !important;
+        right:2px !important;
+        width:38px !important;
+        height:38px !important;
+        line-height:34px !important;
+        font-size:27px !important;
+        -webkit-transform:translate(12%,-12%) !important;
+        transform:translate(12%,-12%) !important;
+    }
+}
+
+
+/* ==================================================
+   放大圖切換：與首頁小圖一致
+   輕微左右位移 + 淡入
+================================================== */
+
+.lightbox-content{
+    opacity:0 !important;
+    -webkit-transform:translate(-50%,-50%) translateX(18px) !important;
+    transform:translate(-50%,-50%) translateX(18px) !important;
+}
+
+/* 顯示中的放大圖 */
+#zoom1:checked ~ .lightbox1 .lightbox-content,
+#zoom2:checked ~ .lightbox2 .lightbox-content,
+#zoom3:checked ~ .lightbox3 .lightbox-content,
+#zoom4:checked ~ .lightbox4 .lightbox-content,
+#zoom5:checked ~ .lightbox5 .lightbox-content{
+    opacity:1 !important;
+    -webkit-animation:lightboxSlideFade .35s ease !important;
+    animation:lightboxSlideFade .35s ease !important;
+    -webkit-transform:translate(-50%,-50%) translateX(0) !important;
+    transform:translate(-50%,-50%) translateX(0) !important;
+}
+
+@-webkit-keyframes lightboxSlideFade{
+    from{
+        opacity:.3;
+        -webkit-transform:translate(-50%,-50%) translateX(18px);
+    }
+    to{
+        opacity:1;
+        -webkit-transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+@keyframes lightboxSlideFade{
+    from{
+        opacity:.3;
+        transform:translate(-50%,-50%) translateX(18px);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+/* 舊版 Android 避免動畫過重 */
+@media(max-width:700px){
+    .lightbox-content{
+        -webkit-transform:translate(-50%,-50%) translateX(12px) !important;
+        transform:translate(-50%,-50%) translateX(12px) !important;
+    }
+
+    @-webkit-keyframes lightboxSlideFade{
+        from{
+            opacity:.35;
+            -webkit-transform:translate(-50%,-50%) translateX(12px);
+        }
+        to{
+            opacity:1;
+            -webkit-transform:translate(-50%,-50%) translateX(0);
+        }
+    }
+
+    @keyframes lightboxSlideFade{
+        from{
+            opacity:.35;
+            transform:translate(-50%,-50%) translateX(12px);
+        }
+        to{
+            opacity:1;
+            transform:translate(-50%,-50%) translateX(0);
+        }
+    }
+}
+
+
+/* ==================================================
+   Android 5 放大圖切換動畫最終版
+   每張圖使用獨立動畫名稱，確保切換時重新播放
+================================================== */
+
+.lightbox-content{
+    opacity:1 !important;
+    -webkit-transform:translate(-50%,-50%) !important;
+    transform:translate(-50%,-50%) !important;
+    -webkit-animation:none !important;
+    animation:none !important;
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+}
+
+/* 每一張使用不同 animation-name */
+#zoom1:checked ~ .lightbox1 .lightbox-content{
+    -webkit-animation:lbSlide1 .42s ease both !important;
+    animation:lbSlide1 .42s ease both !important;
+}
+
+#zoom2:checked ~ .lightbox2 .lightbox-content{
+    -webkit-animation:lbSlide2 .42s ease both !important;
+    animation:lbSlide2 .42s ease both !important;
+}
+
+#zoom3:checked ~ .lightbox3 .lightbox-content{
+    -webkit-animation:lbSlide3 .42s ease both !important;
+    animation:lbSlide3 .42s ease both !important;
+}
+
+#zoom4:checked ~ .lightbox4 .lightbox-content{
+    -webkit-animation:lbSlide4 .42s ease both !important;
+    animation:lbSlide4 .42s ease both !important;
+}
+
+#zoom5:checked ~ .lightbox5 .lightbox-content{
+    -webkit-animation:lbSlide5 .42s ease both !important;
+    animation:lbSlide5 .42s ease both !important;
+}
+
+@-webkit-keyframes lbSlide1{
+    0%{opacity:.15;-webkit-transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+}
+@keyframes lbSlide1{
+    0%{opacity:.15;transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+}
+
+@-webkit-keyframes lbSlide2{
+    0%{opacity:.15;-webkit-transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+}
+@keyframes lbSlide2{
+    0%{opacity:.15;transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+}
+
+@-webkit-keyframes lbSlide3{
+    0%{opacity:.15;-webkit-transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+}
+@keyframes lbSlide3{
+    0%{opacity:.15;transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+}
+
+@-webkit-keyframes lbSlide4{
+    0%{opacity:.15;-webkit-transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+}
+@keyframes lbSlide4{
+    0%{opacity:.15;transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+}
+
+@-webkit-keyframes lbSlide5{
+    0%{opacity:.15;-webkit-transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+}
+@keyframes lbSlide5{
+    0%{opacity:.15;transform:translate(-50%,-50%) translateX(34px);}
+    100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+}
+
+/* 手機版縮小位移，降低暈動感 */
+@media(max-width:700px){
+    @-webkit-keyframes lbSlide1{
+        0%{opacity:.2;-webkit-transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+    }
+    @-webkit-keyframes lbSlide2{
+        0%{opacity:.2;-webkit-transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+    }
+    @-webkit-keyframes lbSlide3{
+        0%{opacity:.2;-webkit-transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+    }
+    @-webkit-keyframes lbSlide4{
+        0%{opacity:.2;-webkit-transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+    }
+    @-webkit-keyframes lbSlide5{
+        0%{opacity:.2;-webkit-transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;-webkit-transform:translate(-50%,-50%) translateX(0);}
+    }
+
+    @keyframes lbSlide1{
+        0%{opacity:.2;transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+    }
+    @keyframes lbSlide2{
+        0%{opacity:.2;transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+    }
+    @keyframes lbSlide3{
+        0%{opacity:.2;transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+    }
+    @keyframes lbSlide4{
+        0%{opacity:.2;transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+    }
+    @keyframes lbSlide5{
+        0%{opacity:.2;transform:translate(-50%,-50%) translateX(22px);}
+        100%{opacity:1;transform:translate(-50%,-50%) translateX(0);}
+    }
+}
+
+
+/* ==================================================
+   放大圖左右切換效果：與首頁縮小圖一致
+================================================== */
+
+/*
+首頁小圖的動畫為：
+opacity .3 → 1
+translateX(20px) → 0
+時間 .35s ease
+*/
+
+#zoom1:checked ~ .lightbox1 .lightbox-content,
+#zoom2:checked ~ .lightbox2 .lightbox-content,
+#zoom3:checked ~ .lightbox3 .lightbox-content,
+#zoom4:checked ~ .lightbox4 .lightbox-content,
+#zoom5:checked ~ .lightbox5 .lightbox-content{
+    opacity:1 !important;
+    -webkit-animation:lightboxSameAsSmall .35s ease both !important;
+    animation:lightboxSameAsSmall .35s ease both !important;
+}
+
+@-webkit-keyframes lightboxSameAsSmall{
+    from{
+        opacity:.3;
+        -webkit-transform:translate(-50%,-50%) translateX(20px);
+    }
+    to{
+        opacity:1;
+        -webkit-transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+@keyframes lightboxSameAsSmall{
+    from{
+        opacity:.3;
+        transform:translate(-50%,-50%) translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+/* 手機版同樣維持 20px 位移，與首頁小圖一致 */
+@media(max-width:700px){
+
+    #zoom1:checked ~ .lightbox1 .lightbox-content,
+    #zoom2:checked ~ .lightbox2 .lightbox-content,
+    #zoom3:checked ~ .lightbox3 .lightbox-content,
+    #zoom4:checked ~ .lightbox4 .lightbox-content,
+    #zoom5:checked ~ .lightbox5 .lightbox-content{
+        -webkit-animation:lightboxSameAsSmallMobile .35s ease both !important;
+        animation:lightboxSameAsSmallMobile .35s ease both !important;
+    }
+
+    @-webkit-keyframes lightboxSameAsSmallMobile{
+        from{
+            opacity:.3;
+            -webkit-transform:translate(-50%,-50%) translateX(20px);
+        }
+        to{
+            opacity:1;
+            -webkit-transform:translate(-50%,-50%) translateX(0);
+        }
+    }
+
+    @keyframes lightboxSameAsSmallMobile{
+        from{
+            opacity:.3;
+            transform:translate(-50%,-50%) translateX(20px);
+        }
+        to{
+            opacity:1;
+            transform:translate(-50%,-50%) translateX(0);
+        }
+    }
+}
+
+
+/* ==================================================
+   放大圖改用 :target，完全不使用 JavaScript
+   每次左右切換都會重新觸發動畫
+================================================== */
+
+.zoom-control{
+    display:none !important;
+}
+
+/* 所有放大圖預設隱藏 */
+.lightbox{
+    display:block !important;
+    position:fixed !important;
+    left:0 !important;
+    top:0 !important;
+    width:100% !important;
+    height:100% !important;
+    opacity:0 !important;
+    visibility:hidden !important;
+    pointer-events:none !important;
+    z-index:9999 !important;
+}
+
+/* 被指定為 URL target 的放大圖才顯示 */
+.lightbox:target{
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+}
+
+/* 動畫與首頁小圖相同：20px 位移、淡入、0.35 秒 */
+.lightbox:target .lightbox-content{
+    opacity:1 !important;
+    -webkit-animation:lightboxTargetMove .35s ease both !important;
+    animation:lightboxTargetMove .35s ease both !important;
+}
+
+@-webkit-keyframes lightboxTargetMove{
+    from{
+        opacity:.3;
+        -webkit-transform:translate(-50%,-50%) translateX(20px);
+    }
+    to{
+        opacity:1;
+        -webkit-transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+@keyframes lightboxTargetMove{
+    from{
+        opacity:.3;
+        transform:translate(-50%,-50%) translateX(20px);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) translateX(0);
+    }
+}
+
+/* 連結外觀不要出現底線 */
+.image-button,
+.lightbox-nav,
+.lightbox-close-final,
+.lightbox-bg{
+    text-decoration:none !important;
+}
+
+/* 關閉按鈕貼近圖片右上角 */
+.lightbox-content{
+    position:absolute !important;
+}
+
+.lightbox-close-final{
+    position:absolute !important;
+    top:2px !important;
+    right:2px !important;
+    left:auto !important;
+    width:40px !important;
+    height:40px !important;
+    line-height:36px !important;
+    margin:0 !important;
+    padding:0 !important;
+    -webkit-transform:translate(12%,-12%) !important;
+    transform:translate(12%,-12%) !important;
+    z-index:1000 !important;
+}
+
+/* 背景與按鈕可點 */
+.lightbox-bg{
+    display:block !important;
+    position:absolute !important;
+    left:0 !important;
+    top:0 !important;
+    width:100% !important;
+    height:100% !important;
+    z-index:1 !important;
+    pointer-events:auto !important;
+}
+
+.lightbox-content{
+    z-index:10 !important;
+}
+
+.lightbox-nav{
+    z-index:20 !important;
+    pointer-events:auto !important;
+}
+
+@media(max-width:700px){
+    .lightbox-close-final{
+        width:36px !important;
+        height:36px !important;
+        line-height:32px !important;
+        font-size:26px !important;
+        -webkit-transform:translate(8%,-8%) !important;
+        transform:translate(8%,-8%) !important;
+    }
+}
+
+
+/* ==================================================
+   放大圖切換時禁止露出首頁縮小圖
+   使用共用固定遮罩，純 HTML + CSS
+================================================== */
+
+/* 共用遮罩預設隱藏，但延遲真正消失，避免 target 切換瞬間閃爍 */
+.lightbox-shield{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:#0a0c0b;
+    background:rgba(10,12,11,.98);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    z-index:9997;
+    -webkit-transition:
+        opacity .10s ease,
+        visibility 0s linear .30s;
+    transition:
+        opacity .10s ease,
+        visibility 0s linear .30s;
+}
+
+/* 任一放大圖為 target 時，共用遮罩立即顯示 */
+#zoom1:target ~ .lightbox-shield,
+#zoom2:target ~ .lightbox-shield,
+#zoom3:target ~ .lightbox-shield,
+#zoom4:target ~ .lightbox-shield,
+#zoom5:target ~ .lightbox-shield{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    -webkit-transition:
+        opacity .08s ease,
+        visibility 0s linear 0s;
+    transition:
+        opacity .08s ease,
+        visibility 0s linear 0s;
+}
+
+/* Lightbox 本身不再做整層淡入，以免露出底下首頁 */
+.lightbox{
+    background:transparent !important;
+    -webkit-transition:none !important;
+    transition:none !important;
+}
+
+/* 被選取的 Lightbox 立即出現，只讓圖片內容播放位移淡入 */
+.lightbox:target{
+    opacity:1 !important;
+    visibility:visible !important;
+    pointer-events:auto !important;
+    -webkit-transition:none !important;
+    transition:none !important;
+}
+
+/* 各 Lightbox 原本的背景關閉層改透明，由共用遮罩負責視覺背景 */
+.lightbox-bg{
+    background:transparent !important;
+}
+
+/* 確保內容與按鈕在共用遮罩之上 */
+.lightbox{
+    z-index:9999 !important;
+}
+
+.lightbox-content{
+    z-index:10000 !important;
+}
+
+.lightbox-nav{
+    z-index:10020 !important;
+}
+
+.lightbox-close-final{
+    z-index:10030 !important;
+}
+
+/* Android 5 降低重繪閃爍 */
+.lightbox-content,
+.lightbox-content img{
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    -webkit-transform-style:flat;
+    transform-style:flat;
+}
+
+
+/* ==================================================
+   Android 5 本機模式：作者介紹畫面上移修正
+================================================== */
+
+/*
+舊版瀏覽器點擊 label 時，可能會捲動到位於 -9999px 的 checkbox。
+改成固定在畫面內、透明且不可操作，避免頁面跳動。
+*/
+.author-toggle,
+.gallery-radio,
+.zoom-control{
+    position:fixed !important;
+    left:0 !important;
+    top:0 !important;
+    width:1px !important;
+    height:1px !important;
+    margin:0 !important;
+    padding:0 !important;
+    opacity:0 !important;
+    overflow:hidden !important;
+    pointer-events:none !important;
+    z-index:-1 !important;
+}
+
+/* 作者介紹以固定邊距定位，不再使用 top:50% 垂直置中 */
+.author-profile-modal{
+    position:fixed !important;
+    left:0 !important;
+    top:0 !important;
+    width:100% !important;
+    height:100% !important;
+    overflow:hidden !important;
+}
+
+.author-profile-panel{
+    position:absolute !important;
+    left:5% !important;
+    right:5% !important;
+    top:5% !important;
+    bottom:5% !important;
+    width:auto !important;
+    max-width:none !important;
+    height:auto !important;
+    margin:0 !important;
+    padding:42px !important;
+    overflow:auto !important;
+    -webkit-transform:none !important;
+    transform:none !important;
+}
+
+/* Android 5 橫向顯示 */
+@media screen and (orientation:landscape){
+    .author-profile-panel{
+        left:6% !important;
+        right:6% !important;
+        top:4% !important;
+        bottom:4% !important;
+        padding:34px 40px !important;
+    }
+
+    .author-profile-photo{
+        height:90% !important;
+        min-height:0 !important;
+    }
+
+    .author-photo-placeholder{
+        min-height:0 !important;
+    }
+}
+
+/* 手機直向 */
+@media(max-width:700px){
+    .author-profile-panel{
+        left:6% !important;
+        right:6% !important;
+        top:3% !important;
+        bottom:3% !important;
+        width:auto !important;
+        height:auto !important;
+        padding:56px 22px 28px !important;
+    }
+}
+
+/* 高度較低的全螢幕 */
+@media(max-height:650px) and (orientation:landscape){
+    .author-profile-panel{
+        top:2% !important;
+        bottom:2% !important;
+        padding:28px 34px !important;
+    }
+
+    .author-profile-text h2{
+        margin-top:8px !important;
+        font-size:25px !important;
+    }
+
+    .author-profile-line{
+        margin:12px 0 18px !important;
+    }
+
+    .author-profile-text h3{
+        margin-top:12px !important;
+    }
+
+    .author-profile-text p{
+        line-height:1.7 !important;
+    }
+}

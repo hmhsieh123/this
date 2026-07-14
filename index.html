@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>佛・書畫線上展覽</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="gallery-top"></div>
+<input type="checkbox" id="author-profile" class="author-toggle">
+
+<header class="header">
+<label for="author-profile" class="author-entry">關於作者 →</label>
+
+    <div class="header-small">ONLINE EXHIBITION</div>
+    <h1>佛・書畫</h1>
+    <div class="header-line"></div>
+    <div class="header-description">墨韻禪心・自在觀照</div>
+</header>
+
+<!-- 純 CSS 輪播控制 -->
+<input class="gallery-control" type="radio" name="gallery" id="art1" checked>
+<input class="gallery-control" type="radio" name="gallery" id="art2">
+<input class="gallery-control" type="radio" name="gallery" id="art3">
+<input class="gallery-control" type="radio" name="gallery" id="art4">
+<input class="gallery-control" type="radio" name="gallery" id="art5">
+
+<section class="exhibition">
+    <div class="slider">
+
+        <div class="slide slide1">
+            <label class="arrow prev-button" for="art5" aria-label="上一幅作品">‹</label>
+            <a class="image-button" href="#zoom1">
+                <span class="art-frame"><span class="art-inner"><img src="images/fo1.png" alt="慈悲觀音"></span></span>
+            </a>
+            <label class="arrow next-button" for="art2" aria-label="下一幅作品">›</label>
+            <div class="art-information"><div class="art-number">作品 01 / 05</div><h2>慈悲觀音</h2><p>墨韻之間・觀自在心</p></div>
+        </div>
+
+        <div class="slide slide2">
+            <label class="arrow prev-button" for="art1" aria-label="上一幅作品">‹</label>
+            <a class="image-button" href="#zoom2">
+                <span class="art-frame"><span class="art-inner"><img src="images/fo2.png" alt="禪心自在"></span></span>
+            </a>
+            <label class="arrow next-button" for="art3" aria-label="下一幅作品">›</label>
+            <div class="art-information"><div class="art-number">作品 02 / 05</div><h2>禪心自在</h2><p>心無罣礙・自在清明</p></div>
+        </div>
+
+        <div class="slide slide3">
+            <label class="arrow prev-button" for="art2" aria-label="上一幅作品">‹</label>
+            <a class="image-button" href="#zoom3">
+                <span class="art-frame"><span class="art-inner"><img src="images/fo3.png" alt="蓮華世界"></span></span>
+            </a>
+            <label class="arrow next-button" for="art4" aria-label="下一幅作品">›</label>
+            <div class="art-information"><div class="art-number">作品 03 / 05</div><h2>蓮華世界</h2><p>一花一世界・一葉一如來</p></div>
+        </div>
+
+        <div class="slide slide4">
+            <label class="arrow prev-button" for="art3" aria-label="上一幅作品">‹</label>
+            <a class="image-button" href="#zoom4">
+                <span class="art-frame"><span class="art-inner"><img src="images/fo4.png" alt="般若智慧"></span></span>
+            </a>
+            <label class="arrow next-button" for="art5" aria-label="下一幅作品">›</label>
+            <div class="art-information"><div class="art-number">作品 04 / 05</div><h2>般若智慧</h2><p>觀照自心・明心見性</p></div>
+        </div>
+
+        <div class="slide slide5">
+            <label class="arrow prev-button" for="art4" aria-label="上一幅作品">‹</label>
+            <a class="image-button" href="#zoom5">
+                <span class="art-frame"><span class="art-inner"><img src="images/fo5.png" alt="法音長住"></span></span>
+            </a>
+            <label class="arrow next-button" for="art1" aria-label="下一幅作品">›</label>
+            <div class="art-information"><div class="art-number">作品 05 / 05</div><h2>法音長住</h2><p>妙法清音・廣利群生</p></div>
+        </div>
+
+    </div>
+</section>
+
+<div class="dots">
+    <label for="art1" title="作品一"></label>
+    <label for="art2" title="作品二"></label>
+    <label for="art3" title="作品三"></label>
+    <label for="art4" title="作品四"></label>
+    <label for="art5" title="作品五"></label>
+</div>
+
+<div class="control-hint">點擊作品可放大・使用左右箭頭瀏覽</div>
+
+<!-- 純 CSS :target 放大視窗 -->
+
+<div class="lightbox lightbox1" id="zoom1">
+    <a class="lightbox-bg" href="#gallery-top" aria-label="關閉"></a>
+
+    <div class="lightbox-content">
+        <a class="lightbox-close-final" href="#gallery-top" aria-label="關閉">×</a>
+        <a class="lightbox-nav lightbox-nav-prev" href="#zoom5" aria-label="上一張">‹</a>
+        <a class="lightbox-nav lightbox-nav-next" href="#zoom2" aria-label="下一張">›</a>
+        <img src="images/fo1.png" alt="慈悲觀音放大圖">
+        <div class="lightbox-title">慈悲觀音</div>
+    </div>
+</div>
+
+
+<div class="lightbox lightbox2" id="zoom2">
+    <a class="lightbox-bg" href="#gallery-top" aria-label="關閉"></a>
+
+    <div class="lightbox-content">
+        <a class="lightbox-close-final" href="#gallery-top" aria-label="關閉">×</a>
+        <a class="lightbox-nav lightbox-nav-prev" href="#zoom1" aria-label="上一張">‹</a>
+        <a class="lightbox-nav lightbox-nav-next" href="#zoom3" aria-label="下一張">›</a>
+        <img src="images/fo2.png" alt="禪心自在放大圖">
+        <div class="lightbox-title">禪心自在</div>
+    </div>
+</div>
+
+
+<div class="lightbox lightbox3" id="zoom3">
+    <a class="lightbox-bg" href="#gallery-top" aria-label="關閉"></a>
+
+    <div class="lightbox-content">
+        <a class="lightbox-close-final" href="#gallery-top" aria-label="關閉">×</a>
+        <a class="lightbox-nav lightbox-nav-prev" href="#zoom2" aria-label="上一張">‹</a>
+        <a class="lightbox-nav lightbox-nav-next" href="#zoom4" aria-label="下一張">›</a>
+        <img src="images/fo3.png" alt="蓮華世界放大圖">
+        <div class="lightbox-title">蓮華世界</div>
+    </div>
+</div>
+
+
+<div class="lightbox lightbox4" id="zoom4">
+    <a class="lightbox-bg" href="#gallery-top" aria-label="關閉"></a>
+
+    <div class="lightbox-content">
+        <a class="lightbox-close-final" href="#gallery-top" aria-label="關閉">×</a>
+        <a class="lightbox-nav lightbox-nav-prev" href="#zoom3" aria-label="上一張">‹</a>
+        <a class="lightbox-nav lightbox-nav-next" href="#zoom5" aria-label="下一張">›</a>
+        <img src="images/fo4.png" alt="般若智慧放大圖">
+        <div class="lightbox-title">般若智慧</div>
+    </div>
+</div>
+
+
+<div class="lightbox lightbox5" id="zoom5">
+    <a class="lightbox-bg" href="#gallery-top" aria-label="關閉"></a>
+
+    <div class="lightbox-content">
+        <a class="lightbox-close-final" href="#gallery-top" aria-label="關閉">×</a>
+        <a class="lightbox-nav lightbox-nav-prev" href="#zoom4" aria-label="上一張">‹</a>
+        <a class="lightbox-nav lightbox-nav-next" href="#zoom1" aria-label="下一張">›</a>
+        <img src="images/fo5.png" alt="法音長住放大圖">
+        <div class="lightbox-title">法音長住</div>
+    </div>
+</div>
+
+
+<div class="lightbox-shield"></div>
+
+<div class="author-profile-modal">
+    <label for="author-profile" class="author-profile-backdrop"></label>
+
+    <div class="author-profile-panel">
+        <label for="author-profile" class="author-profile-close">×</label>
+
+        <div class="author-profile-photo">
+            <div class="author-photo-placeholder">作者照片</div>
+        </div>
+
+        <div class="author-profile-text">
+            <div class="author-profile-small">ABOUT THE ARTIST</div>
+            <h2>作者姓名</h2>
+            <div class="author-profile-line"></div>
+
+            <h3>作者簡介</h3>
+            <p>
+                請在此填入作者的生平背景、藝術養成、專長及個人介紹。
+            </p>
+
+            <h3>創作理念</h3>
+            <p>
+                請在此介紹作者的佛教書畫理念、創作精神，以及作品想傳達的思想。
+            </p>
+
+            <h3>藝術經歷</h3>
+            <p>
+                請在此填入重要展覽、獲獎紀錄、教學經歷或相關藝術事蹟。
+            </p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
